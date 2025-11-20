@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKING - Premium Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="crown">👑</span>
+                <h1>IKING</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#shoes">Shoes</a></li>
+                <li><a href="#jackets">Jackets</a></li>
+                <li><a href="#watches">Watches</a></li>
+            </ul>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2 class="hero-title">Welcome to IKING</h2>
+            <p class="hero-subtitle">Where Luxury Meets Style</p>
+            <button class="cta-button" onclick="scrollToProducts()">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <div class="floating-products">
+                <div class="product-float shoe-float">
+                    <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=200&h=200&fit=crop" alt="Premium Sneaker">
+                </div>
+                <div class="product-float jacket-float">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200&h=200&fit=crop" alt="Luxury Jacket">
+                </div>
+                <div class="product-float watch-float">
+                    <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200&h=200&fit=crop" alt="Exclusive Watch">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main class="products-container">
+        <!-- Shoes Category -->
+        <section id="shoes" class="category-section">
+            <h2 class="category-title">Premium Shoes</h2>
+            <div class="products-grid" id="shoes-grid">
+                <!-- Shoes will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Jackets Category -->
+        <section id="jackets" class="category-section">
+            <h2 class="category-title">Luxury Jackets</h2>
+            <div class="products-grid" id="jackets-grid">
+                <!-- Jackets will be dynamically added here -->
+            </div>
+        </section>
+
+        <!-- Watches Category -->
+        <section id="watches" class="category-section">
+            <h2 class="category-title">Exclusive Watches</h2>
+            <div class="products-grid" id="watches-grid">
+                <!-- Watches will be dynamically added here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                </div>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h3>Secure Payment</h3>
+                <button class="close-payment" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="payment-methods">
+                <div class="payment-option" onclick="selectPayment('card')">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Credit/Debit Card</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment('paypal')">
+                    <i class="fab fa-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment('apple')">
+                    <i class="fab fa-apple-pay"></i>
+                    <span>Apple Pay</span>
+                </div>
+                <div class="payment-option" onclick="selectPayment('google')">
+                    <i class="fab fa-google-pay"></i>
+                    <span>Google Pay</span>
+                </div>
+            </div>
+            <div id="paymentForm" class="payment-form">
+                <!-- Payment form will be dynamically added based on selection -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="success-modal">
+        <div class="success-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Order Successful!</h3>
+            <p>Thank you for your purchase at IKING!</p>
+            <button onclick="closeSuccessModal()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="imageZoomModal" class="image-zoom-modal">
+        <div class="image-zoom-content">
+            <button class="close-zoom" onclick="closeImageZoom()">&times;</button>
+            <img id="zoomedImage" src="" alt="Zoomed product image">
+        </div>
+    </div>
+
+    <script src="Iking.js"></script>
+</body>
+              </html>
